@@ -16,7 +16,8 @@
     "verify:seo-content": "tsx scripts/verify-seo-content.ts",
     "test": "playwright test",
     "generate:translation-manifest": "node --import tsx scripts/generate-translation-manifest.ts",
-    "prebuild": "npm run generate:translation-manifest"
+    "prebuild": "npm run generate:translation-manifest",
+    "verify:ai-discovery": "tsx scripts/verify-ai-discovery.ts"
   },
   "dependencies": {
     "@types/dompurify": "^3.0.5",
