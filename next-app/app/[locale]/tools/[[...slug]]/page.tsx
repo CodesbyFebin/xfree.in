@@ -134,28 +134,6 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
 };
 
 // Maps this app's tool ids to Studio's own internal engine ids (verified
-// against public/studio/index.html's real ENGINES array - the two id
-// sets don't match, e.g. this app's 'hash-generator' is Studio's 'hash').
-// Only tools with a genuine Studio-side equivalent are listed; anything
-// else falls back to a plain (non-deep-linking) Studio link.
-const STUDIO_ENGINE_IDS: Record<string, string> = {
-  'json-to-csv': 'json-csv',
-  'csv-to-json': 'csv-json',
-  'base64-encode': 'base64-enc',
-  'base64-decode': 'base64-dec',
-  'word-counter': 'word-count',
-  'case-converter': 'case-conv',
-  'uuid-generator': 'uuid',
-  'hash-generator': 'hash',
-  'sha256-hash': 'hash',
-  'json-formatter': 'json-fmt',
-  'json-minify': 'json-min',
-  'regex-tester': 'regex',
-  'url-encode': 'url-enc',
-  'url-decode': 'url-enc',
-  'color-converter': 'color',
-};
-
 interface Props {
   params: Promise<{ slug?: string[]; locale: Locale }>;
 }
@@ -404,7 +382,7 @@ async function ToolDetail({ tool, locale }: { tool: NonNullable<ReturnType<typeo
               {/* Live Tool */}
               {(() => {
                 const LiveTool = TOOL_COMPONENTS[tool.id];
-                const studioEngineId = STUDIO_ENGINE_IDS[tool.id];
+                const studioPrompt = encodeURIComponent(`Help me use XFree ${tool.title}: ${tool.shortDescription}`);
                 return LiveTool ? (
                   <section className="cyber-card p-6 border-cyber-glow/30" aria-labelledby="live-tool-heading">
                     <div className="flex items-start justify-between gap-4 mb-4">
@@ -413,7 +391,7 @@ async function ToolDetail({ tool, locale }: { tool: NonNullable<ReturnType<typeo
                       </h2>
                       {studioEngineId && (
                         <a
-                          href={`https://app.xfree.in/?tool=${studioEngineId}`}
+                          href={`https://app.xfree.in/?prompt=${studioPrompt}`}
                           className="text-[10px] text-cyber-cyan hover:text-cyber-text font-mono transition-colors whitespace-nowrap shrink-0 mt-1"
                         >
                           Try in Studio →
@@ -431,7 +409,7 @@ async function ToolDetail({ tool, locale }: { tool: NonNullable<ReturnType<typeo
                       Open XFree Studio to use {tool.title} in your browser.
                     </p>
                     <a
-                      href={STUDIO_ENGINE_IDS[tool.id] ? `https://app.xfree.in/?tool=${STUDIO_ENGINE_IDS[tool.id]}` : 'https://app.xfree.in/'}
+                      href={`https://app.xfree.in/?prompt=${studioPrompt}`}
                       className="cyber-btn text-xs px-6 py-2.5 rounded inline-block"
                     >
                       Open in XFree Studio →
